@@ -72,6 +72,61 @@ const el = {
   themeButtons: document.querySelectorAll(".theme-btn"),
 };
 
+function initBackgroundMusic() {
+  const bgMusic = document.getElementById("bgMusic");
+  if (!bgMusic) {
+    return;
+  }
+
+  const tryPlay = () => {
+    if (!bgMusic.paused) {
+      return;
+    }
+    const playPromise = bgMusic.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {
+        // Autoplay can be blocked by browser policy.
+      });
+    }
+  };
+
+  tryPlay();
+
+  let retryCount = 0;
+  const retryTimer = setInterval(() => {
+    retryCount += 1;
+    if (!bgMusic.paused || retryCount >= 12) {
+      clearInterval(retryTimer);
+      return;
+    }
+    tryPlay();
+  }, 500);
+
+  const unlockEvents = ["pointerdown", "touchstart", "keydown", "click"];
+  const unlockPlayback = () => {
+    tryPlay();
+  };
+
+  for (const eventName of unlockEvents) {
+    window.addEventListener(eventName, unlockPlayback, { passive: true });
+  }
+
+  const cleanupUnlockEvents = () => {
+    for (const eventName of unlockEvents) {
+      window.removeEventListener(eventName, unlockPlayback);
+    }
+    bgMusic.removeEventListener("playing", cleanupUnlockEvents);
+  };
+
+  bgMusic.addEventListener("playing", cleanupUnlockEvents);
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      tryPlay();
+    }
+  });
+}
+
 function sumBets(bets = state.bets) {
   return Object.values(bets).reduce((sum, value) => sum + value, 0);
 }
@@ -964,6 +1019,7 @@ function bindEvents() {
 }
 
 function init() {
+  initBackgroundMusic();
   loadState();
   applyTheme(state.theme);
   renderChips();
