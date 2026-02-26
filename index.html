@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bầu Cua Deluxe</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <p class="tag">Vietnamese Dice Game</p>
+          <h1>Bầu Cua Deluxe</h1>
+          <p class="sub">Chọn chip, đặt cược thông minh và theo dõi phong độ của bạn.</p>
+        </div>
+        <div class="topbar-right">
+          <div class="theme-switch" role="group" aria-label="Chọn giao diện màu">
+            <button class="theme-btn active" data-theme="royal" type="button">Royal</button>
+            <button class="theme-btn" data-theme="jade" type="button">Jade</button>
+            <button class="theme-btn" data-theme="sunset" type="button">Sunset</button>
+          </div>
+          <div class="wallet">
+            <span>Ví hiện tại</span>
+            <strong id="balance">1.000 xu</strong>
+            <small id="bankStatus">Sẵn sàng cho ván mới</small>
+          </div>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <p>Số ván</p>
+          <strong id="roundCount">0</strong>
+        </article>
+        <article class="stat-card">
+          <p>Tỷ lệ thắng</p>
+          <strong id="winRate">0%</strong>
+        </article>
+        <article class="stat-card">
+          <p>Lãi/Lỗ</p>
+          <strong id="netProfit">0 xu</strong>
+        </article>
+        <article class="stat-card">
+          <p>Chuỗi thắng tốt nhất</p>
+          <strong id="bestStreak">0</strong>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <p>Chọn chip cược</p>
+          <p class="total-bet">
+            Tổng cược vòng này:
+            <strong id="totalBet">0 xu</strong>
+          </p>
+        </div>
+        <div id="chipPicker" class="chips"></div>
+        <div class="quick-actions">
+          <button id="randomBet" class="ghost" type="button">Cược ngẫu nhiên</button>
+          <button id="spreadBet" class="ghost" type="button">Rải đều 6 ô</button>
+          <button id="allInBet" class="ghost" type="button">All in</button>
+          <button id="doubleBet" class="ghost" type="button">Gấp đôi cược</button>
+          <button id="repeatBet" class="ghost" type="button">Lặp lại cược trước</button>
+          <button id="undoBet" class="ghost" type="button">Hoàn tác cược</button>
+        </div>
+      </section>
+
+      <section id="board" class="board" aria-label="Bàn cược"></section>
+
+      <section class="actions">
+        <button id="resetBets" class="secondary">Xóa cược</button>
+        <button id="resetGame" class="secondary">Reset phiên</button>
+        <button id="rollBtn" class="primary">Lắc bầu cua</button>
+      </section>
+
+      <section class="result">
+        <div class="result-head">
+          <h2>Kết quả 3 xúc xắc</h2>
+          <span id="roundTag">Chưa lắc</span>
+        </div>
+        <div id="diceTray" class="dice-tray" aria-live="polite"></div>
+        <p id="roundMessage" class="message">Đặt cược và bấm "Lắc".</p>
+      </section>
+
+      <section class="insights">
+        <article class="insight-card">
+          <div class="result-head">
+            <h2>Tần suất 20 ván gần nhất</h2>
+            <span id="hotSymbol">Chưa có dữ liệu</span>
+          </div>
+          <div id="frequencyBoard" class="frequency-board"></div>
+        </article>
+        <article class="insight-card shortcuts">
+          <h2>Phím tắt nhanh</h2>
+          <ul>
+            <li><kbd>Space</kbd> Lắc bầu cua</li>
+            <li><kbd>R</kbd> Xóa cược vòng hiện tại</li>
+            <li><kbd>D</kbd> Gấp đôi cược</li>
+            <li><kbd>1-6</kbd> Chọn chip cược</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="history-wrap">
+        <div class="result-head">
+          <h2>Lịch sử</h2>
+          <button id="clearHistory" class="text-btn" type="button">Xóa lịch sử</button>
+        </div>
+        <ul id="history"></ul>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
